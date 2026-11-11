@@ -1,188 +1,203 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Buang Sampah Pada Tempatnya</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program Penentu Kelulusan Siswa</title>
+    <style>
+        /* Desain dan Gaya Tampilan (CSS) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            min-height: 90vh;
+            align-items: center;
+        }
 
-  <style>
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-      font-family: Arial, sans-serif;
-    }
+        .card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            margin-bottom: auto;
+        }
 
-    body{
-      height:100vh;
-      background: linear-gradient(135deg, #2196f3, #64b5f6);
-      overflow:hidden;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      color:white;
-    }
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
 
-    .container{
-      text-align:center;
-      background: rgba(255,255,255,0.15);
-      padding:40px;
-      border-radius:25px;
-      backdrop-filter: blur(10px);
-      width:90%;
-      max-width:500px;
-      box-shadow:0 0 20px rgba(0,0,0,0.2);
-      position:relative;
-    }
+        .form-group {
+            margin-bottom: 15px;
+        }
 
-    h1{
-      font-size:35px;
-      margin-bottom:15px;
-    }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #444;
+        }
 
-    p{
-      font-size:18px;
-      margin-bottom:30px;
-    }
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
 
-    .emoji{
-      font-size:70px;
-      margin-bottom:20px;
-      animation: goyang 2s infinite;
-    }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-top: 10px;
+        }
 
-    @keyframes goyang{
-      0%{transform: rotate(0deg);}
-      25%{transform: rotate(5deg);}
-      50%{transform: rotate(0deg);}
-      75%{transform: rotate(-5deg);}
-      100%{transform: rotate(0deg);}
-    }
+        button:hover {
+            background-color: #0056b3;
+        }
 
-    .btn{
-      padding:15px 35px;
-      border:none;
-      border-radius:15px;
-      font-size:20px;
-      cursor:pointer;
-      transition:0.3s;
-      position:relative;
-    }
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            background-color: #eef2f7;
+            display: none;
+        }
 
-    #yesBtn{
-      background:#0d47a1;
-      color:white;
-      margin-right:15px;
-    }
+        .result-box p {
+            margin: 8px 0;
+            font-size: 15px;
+        }
 
-    #yesBtn:hover{
-      background:#1565c0;
-      transform:scale(1.05);
-    }
+        .status-lulus {
+            color: #28a745;
+            font-weight: bold;
+        }
 
-    #noBtn{
-      background:white;
-      color:#1565c0;
-      position:absolute;
-    }
+        .status-gagal {
+            color: #dc3545;
+            font-weight: bold;
+        }
 
-    #message{
-      margin-top:30px;
-      font-size:22px;
-      font-weight:bold;
-      color:#fff;
-      display:none;
-      animation:muncul 0.5s ease;
-    }
-
-    @keyframes muncul{
-      from{
-        opacity:0;
-        transform:translateY(20px);
-      }
-      to{
-        opacity:1;
-        transform:translateY(0);
-      }
-    }
-
-    .sticker{
-      position:absolute;
-      font-size:40px;
-      opacity:0.8;
-    }
-
-    .s1{
-      top:20px;
-      left:20px;
-    }
-
-    .s2{
-      top:20px;
-      right:20px;
-    }
-
-    .s3{
-      bottom:20px;
-      left:20px;
-    }
-
-    .s4{
-      bottom:20px;
-      right:20px;
-    }
-  </style>
+        /* Catatan Kaki (Footer) Berwarna Kuning */
+        footer {
+            margin-top: 30px;
+            padding: 15px;
+            width: 100%;
+            max-width: 450px;
+            background-color: #ffeb3b; /* Warna Kuning */
+            color: #000000; /* Warna Teks Hitam */
+            text-align: center;
+            font-weight: bold;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+    </style>
 </head>
-
 <body>
 
-  <div class="container">
+    <div class="card">
+        <h2>Penentu Kelulusan Siswa</h2>
+        
+        <div class="form-group">
+            <label for="nama">Nama Siswa:</label>
+            <input type="text" id="nama" placeholder="Masukkan nama siswa">
+        </div>
 
-    <div class="sticker s1">🗑️</div>
-    <div class="sticker s2">🌍</div>
-    <div class="sticker s3">♻️</div>
-    <div class="sticker s4">💙</div>
+        <div class="form-group">
+            <label for="nilai1">Nilai Mata Pelajaran 1:</label>
+            <input type="number" id="nilai1" min="0" max="100" placeholder="0 - 100">
+        </div>
 
-    <div class="emoji">🚮</div>
+        <div class="form-group">
+            <label for="nilai2">Nilai Mata Pelajaran 2:</label>
+            <input type="number" id="nilai2" min="0" max="100" placeholder="0 - 100">
+        </div>
 
-    <h1>Buang Sampah Pada Tempatnya!</h1>
+        <div class="form-group">
+            <label for="nilai3">Nilai Mata Pelajaran 3:</label>
+            <input type="number" id="nilai3" min="0" max="100" placeholder="0 - 100">
+        </div>
 
-    <p>
-      Apakah kamu siap menjaga kebersihan lingkungan?
-    </p>
+        <button onclick="hitungKelulusan()">Hitung Hasil</button>
 
-    <button class="btn" id="yesBtn">
-      IYA
-    </button>
-
-    <button class="btn" id="noBtn">
-      TIDAK
-    </button>
-
-    <div id="message">
-      🌟 Hebat! Kamu peduli terhadap lingkungan dan masa depan bumi! 🌍💙
+        <div id="resultBox" class="result-box">
+            <p><strong>Nama:</strong> <span id="outNama"></span></p>
+            <p><strong>Rata-Rata Nilai:</strong> <span id="outRataRata"></span></p>
+            <p><strong>Keterangan:</strong> <span id="outStatus"></span></p>
+        </div>
     </div>
 
-  </div>
+    <!-- Catatan Kaki dengan nama Muh Galang Pratama dan latar belakang kuning -->
+    <footer>
+        Dibuat oleh: Muh Galang Pratama
+    </footer>
 
-  <script>
-    const noBtn = document.getElementById("noBtn");
-    const yesBtn = document.getElementById("yesBtn");
-    const message = document.getElementById("message");
+    <script>
+        // Logika Pemrograman (JavaScript)
+        function hitungKelulusan() {
+            const KKM = 78;
 
-    noBtn.addEventListener("mouseover", () => {
+            // Mengambil input dari formulir
+            let nama = document.getElementById("nama").value;
+            let n1 = parseFloat(document.getElementById("nilai1").value);
+            let n2 = parseFloat(document.getElementById("nilai2").value);
+            let n3 = parseFloat(document.getElementById("nilai3").value);
 
-      const x = Math.floor(Math.random() * (window.innerWidth - 100));
-      const y = Math.floor(Math.random() * (window.innerHeight - 100));
+            // Validasi Input
+            if (!nama || isNaN(n1) || isNaN(n2) || isNaN(n3)) {
+                alert("Harap isi nama dan semua nilai tugas dengan benar!");
+                return;
+            }
 
-      noBtn.style.left = x + "px";
-      noBtn.style.top = y + "px";
-    });
+            // Validasi Rentang Nilai (0 - 100)
+            if (n1 < 0 || n1 > 100 || n2 < 0 || n2 > 100 || n3 < 0 || n3 > 100) {
+                alert("Nilai harus berada pada rentang 0 - 100!");
+                return;
+            }
 
-    yesBtn.addEventListener("click", () => {
-      message.style.display = "block";
-    });
-  </script>
+            // menghitung nilai rata-rata
+            let totalNilai = n1 + n2 + n3;
+            let rataRata = totalNilai / 3;
+
+            // Menentukan status kelulusan berdasarkan KKM 78
+            let status = "";
+            let statusClass = "";
+            if (rataRata >= KKM) {
+                status = "LULUS";
+                statusClass = "status-lulus";
+            } else {
+                status = "TIDAK LULUS";
+                statusClass = "status-gagal";
+            }
+
+            // Menampilkan Hasil ke Layar
+            document.getElementById("outNama").innerText = nama;
+            document.getElementById("outRataRata").innerText = rataRata.toFixed(2);
+            
+            let statusElem = document.getElementById("outStatus");
+            statusElem.innerText = status;
+            statusElem.className = statusClass;
+
+            document.getElementById("resultBox").style.display = "block";
+        }
+    </script>
 
 </body>
 </html>
